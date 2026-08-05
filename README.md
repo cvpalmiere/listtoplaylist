@@ -1,4 +1,3 @@
-markdown
 # 🎵 List To Playlist
 
 **Gerador de playlists no Spotify a partir de uma lista de músicas.**
