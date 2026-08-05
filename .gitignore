@@ -1,0 +1,9 @@
+.env
+token.json
+__pycache__/
+*.pyc
+.vscode/
+.venv/
+.DS_Store
+*.db
+*.sqlite

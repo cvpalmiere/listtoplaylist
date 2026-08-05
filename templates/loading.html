@@ -1,0 +1,25 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<div class="view-loading">
+    <div class="coverflow-wrap" id="coverflow">
+        <div class="cover-slide pos-left"   data-src="{{ url_for('static', filename='img/cover-1.png') }}"></div>
+        <div class="cover-slide pos-center" data-src="{{ url_for('static', filename='img/cover-2.png') }}"></div>
+        <div class="cover-slide pos-right"  data-src="{{ url_for('static', filename='img/cover-3.png') }}"></div>
+    </div>
+
+    <div class="turntable-core">
+        <span class="pct" id="progress-text">0%</span>
+        <span class="lbl">buscando</span>
+    </div>
+
+    <div>
+        <h2 class="loading-title">Criando sua playlist</h2>
+        <p class="loading-subtitle" id="loading-status">Analisando as faixas...</p>
+    </div>
+
+    <div class="progress-bar" style="max-width:280px;width:100%;">
+        <div class="progress-fill" id="progress-fill" style="width: 0%"></div>
+    </div>
+</div>
+{% endblock %}

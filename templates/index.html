@@ -1,0 +1,59 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<div class="view-home">
+    <div class="coverflow-wrap" id="home-coverflow">
+        <div class="cover-slide pos-left"   data-src="{{ url_for('static', filename='img/cover-1.png') }}"></div>
+        <div class="cover-slide pos-center" data-src="{{ url_for('static', filename='img/cover-2.png') }}"></div>
+        <div class="cover-slide pos-right"  data-src="{{ url_for('static', filename='img/cover-3.png') }}"></div>
+    </div>
+    <div class="header">
+        <div class="eyebrow">List To Playlist</div>
+        <h1 class="title">Cole. Gere.<br/>Toque.</h1>
+        <p class="subtitle">Cole as músicas abaixo e crie sua playlist no Spotify</p>
+    </div>
+
+    <form id="playlist-form" class="form-container" method="POST" action="/gerar">
+        <div class="input-group">
+            <label for="playlist-name" class="input-label">Nome da playlist</label>
+            <input
+                type="text"
+                id="playlist-name"
+                name="playlist_name"
+                class="input-name"
+                placeholder="Ex: Minha seleção especial"
+                value="Minha Playlist - {{ date }}"
+                required
+            />
+        </div>
+
+        <div class="input-group">
+            <label for="track-list" class="input-label">Lista de músicas</label>
+            <textarea
+                id="track-list"
+                name="track_list"
+                class="input-textarea"
+                placeholder="Artista - Nome da Música&#10;Exemplo:&#10;Billie Jean - Michael Jackson&#10;Bohemian Rhapsody - Queen&#10;Imagine - John Lennon"
+                required
+            ></textarea>
+            <button type="button" class="btn-example" onclick="preencherExemplo()">Carregar exemplo</button>
+        </div>
+
+        <button type="submit" class="btn-primary" id="btn-create">
+            Criar playlist
+        </button>
+    </form>
+</div>
+
+<script>
+function preencherExemplo() {
+    const exemplo = `Billie Jean - Michael Jackson
+Bohemian Rhapsody - Queen
+Imagine - John Lennon
+Smells Like Teen Spirit - Nirvana
+Shape of You - Ed Sheeran
+Blinding Lights - The Weeknd`;
+    document.getElementById('track-list').value = exemplo;
+}
+</script>
+{% endblock %}

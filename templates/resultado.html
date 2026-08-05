@@ -1,0 +1,61 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<div class="view-result">
+    <div class="cover-3d-wrap" id="cover-wrap">
+        <div class="cover-art" id="cover-art" data-src="{{ url_for('static', filename='img/listtoplay.png') }}">
+            <div class="cover-shine"></div>
+        </div>
+        <div class="cover-glow"></div>
+    </div>
+    <div class="cover-info">
+        <h2 class="playlist-title">{{ playlist_name }}</h2>
+        <p class="playlist-tracks">{{ track_count }} faixas adicionadas</p>
+    </div>
+
+    <div class="action-buttons">
+        <a href="{{ playlist_url }}" target="_blank" class="btn-primary btn-play">
+            <svg class="btn-icon" viewBox="0 0 24 24" fill="currentColor">
+                <polygon points="5,3 19,12 5,21" />
+            </svg>
+            Abrir no Spotify
+        </a>
+
+        <button onclick="copiarLink()" class="btn-ghost">
+            <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+            </svg>
+            Copiar link
+        </button>
+
+        <a href="/" class="btn-ghost">
+            <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <line x1="12" y1="5" x2="12" y2="19" />
+                <line x1="5" y1="12" x2="19" y2="12" />
+            </svg>
+            Criar nova playlist
+        </a>
+    </div>
+
+    {% if nao_encontradas %}
+    <div class="nao-encontradas">
+        <strong>Não encontradas:</strong>
+        <ul style="margin-top:6px; padding-left:18px;">
+        {% for item in nao_encontradas %}
+            <li>{{ item }}</li>
+        {% endfor %}
+        </ul>
+    </div>
+    {% endif %}
+</div>
+
+<script>
+function copiarLink() {
+    const link = "{{ playlist_url }}";
+    navigator.clipboard.writeText(link).then(() => {
+        alert('Link copiado para a area de transferencia!');
+    });
+}
+</script>
+{% endblock %}
