@@ -1,0 +1,21 @@
+{% extends "base.html" %}{% block conteudo %}<section class="mx-auto w-full max-w-[1280px] px-6 sm:px-10 max-w-[830px] py-10 sm:py-14"><p class="mb-3 text-xs font-bold tracking-[.18em] text-rosewater uppercase">01 / Gerador</p><h1 class="font-display font-extrabold tracking-[-.05em] text-[clamp(2.6rem,7vw,4.5rem)] leading-none">Crie sua playlist.</h1><p class="mt-4 text-muted leading-7">Dê um nome à seleção e adicione cantores, faixas avulsas ou os dois.</p><div class="mt-7 rounded-3xl border border-line bg-panel p-5 sm:p-8"><form method="post" action="/gerar" enctype="multipart/form-data" class="space-y-5"><input type="hidden" name="protecao" value="{{ session.protecao }}">
+<div class="flex justify-end"><button type="button" id="exemplo" class="min-h-11 cursor-pointer text-sm font-bold text-rosewater">Usar exemplo</button></div>
+<label class="block text-sm font-semibold">Nome da playlist<input class="mt-2 w-full rounded-xl border border-line bg-ocean px-4 py-3 text-sm leading-6 text-sand placeholder:text-muted" name="nome" required maxlength="100" placeholder="Ex.: Fim de tarde"></label>
+<label class="block text-sm font-semibold">Foto de capa (opcional)<span class="mt-2 flex items-center gap-3"><img id="previa" alt="" hidden class="size-[70px] rounded-xl object-cover"><input type="file" name="foto" accept="image/jpeg,image/png,image/webp" class="text-muted file:mr-3 file:rounded-full file:border file:border-line file:bg-ocean file:px-4 file:py-2 file:text-sand"></span><span class="font-normal text-muted">JPG, PNG ou WebP, até 20 MB.</span></label>
+<label class="block text-sm font-semibold">Cantores<textarea class="mt-2 w-full rounded-xl border border-line bg-ocean px-4 py-3 text-sm leading-6 text-sand placeholder:text-muted" name="artistas" rows="3" placeholder="Djavan&#10;Marisa Monte"></textarea><span class="font-normal text-muted">Um por linha, até 5 cantores.</span></label>
+<label class="block text-sm font-semibold">Músicas avulsas (opcional)<textarea class="mt-2 w-full rounded-xl border border-line bg-ocean px-4 py-3 text-sm leading-6 text-sand placeholder:text-muted" name="musicas" rows="3" placeholder="Oceano | Djavan"></textarea><span class="font-normal text-muted">Uma por linha, no formato Música | Artista.</span></label>
+<button class="inline-flex min-h-13 cursor-pointer items-center justify-center gap-3 rounded-full bg-rosewater px-6 text-sm font-bold text-ocean hover:bg-[#ffabc0] disabled:bg-[#273744] disabled:text-[#a8bac9] w-full sm:w-auto">Criar playlist →</button></form>
+<script>
+const formulario = document.querySelector("form")
+document.getElementById("exemplo").onclick = () => {
+  formulario.nome.value = "Fim de tarde"
+  formulario.artistas.value = "Djavan\nMarisa Monte"
+  formulario.musicas.value = "Andar com Fé | Gilberto Gil"
+}
+formulario.foto.onchange = () => {
+  const arquivo = formulario.foto.files[0]
+  const previa = document.getElementById("previa")
+  previa.hidden = !arquivo
+  if (arquivo) previa.src = URL.createObjectURL(arquivo)
+}
+</script></div></section>{% endblock %}

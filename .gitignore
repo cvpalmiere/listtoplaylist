@@ -6,4 +6,7 @@ __pycache__/
 .venv/
 .DS_Store
 *.db
-*.sqlite
+*.sqlite.cache*
+.env
+*.tar.gz
+*.zip
