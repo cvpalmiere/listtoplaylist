@@ -14,8 +14,15 @@ class ErroSpotify(Exception):
 
 def chamar(chave, metodo, caminho, **opcoes):
     cabecalhos = {"Authorization": f"Bearer {chave}", **opcoes.pop("cabecalhos", {})}
-    for _ in range(4):
-        resposta = requests.request(metodo, BASE + caminho, headers=cabecalhos, timeout=20, **opcoes)
+    for tentativa in range(5):
+        try:
+            resposta = requests.request(metodo, BASE + caminho, headers=cabecalhos, timeout=20, **opcoes)
+        except (requests.ConnectionError, requests.Timeout):
+            if tentativa == 4:
+                raise ErroSpotify("Não consegui falar com o Spotify. Confira sua internet e tente de novo.")
+            # Falha de rede costuma ser passageira, por isso espera e tenta de novo
+            time.sleep(2 * (tentativa + 1))
+            continue
         if resposta.status_code != 429:
             break
         espera = int(resposta.headers.get("Retry-After", 5))
