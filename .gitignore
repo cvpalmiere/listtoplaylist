@@ -1,12 +1,12 @@
 .env
+.cache*
 token.json
+.venv/
 __pycache__/
 *.pyc
 .vscode/
-.venv/
 .DS_Store
 *.db
-*.sqlite.cache*
-.env
+*.sqlite
 *.tar.gz
 *.zip
